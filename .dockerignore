@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+.Python
+.venv
+venv/
+ENV/
+.pytest_cache
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea
+.vscode
+*.swp
+
+# Documentation (not needed in container)
+docs/
+*.md
+!README.md
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tests (not needed in production)
+tests/
