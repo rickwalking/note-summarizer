@@ -88,7 +88,10 @@ note-summarizer/
 │   └── integration/
 ├── docs/
 │   ├── PRD.md
-│   └── adr/
+│   ├── BACKLOG.md
+│   ├── adr/
+│   └── infrastructure/
+├── terraform/                     # AWS infrastructure as code
 ├── pyproject.toml                 # Poetry configuration
 ├── poetry.lock                    # Locked dependencies
 └── Dockerfile
@@ -315,7 +318,9 @@ All errors return consistent JSON format:
 ## Documentation
 
 - **PRD**: `docs/PRD.md` - Full product requirements
+- **Backlog**: `docs/BACKLOG.md` - Sprint backlog and tickets
 - **ADRs**: `docs/adr/` - Architecture decisions
+- **Infrastructure**: `docs/infrastructure/` - AWS deployment docs
 - **API Docs**: `http://localhost:8000/docs` - Swagger UI
 - **ReDoc**: `http://localhost:8000/redoc` - Alternative API docs
 
@@ -325,9 +330,17 @@ Target architecture:
 - **Region**: us-east-1
 - **Compute**: EC2 t3.small with Auto Scaling
 - **Load Balancer**: Application Load Balancer
-- **Database**: RDS PostgreSQL db.t3.micro (future)
+- **Database**: RDS PostgreSQL db.t3.micro
 
-See `docs/PRD.md` section 8 for full architecture details.
+Deploy with Terraform:
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+```
+
+See `docs/infrastructure/` for deployment guide and architecture diagrams.
 
 ## Key Decisions (ADRs)
 
@@ -356,9 +369,11 @@ See `docs/PRD.md` section 8 for full architecture details.
 LOG_LEVEL=DEBUG poetry run uvicorn src.main:app --reload
 ```
 
-## Contact
+## Reference
 
 For questions about the codebase, refer to:
-- Architecture decisions: `docs/adr/`
 - Product requirements: `docs/PRD.md`
 - Sprint backlog: `docs/BACKLOG.md`
+- Architecture decisions: `docs/adr/`
+- Infrastructure deployment: `docs/infrastructure/`
+- Terraform configuration: `terraform/`

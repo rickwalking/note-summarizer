@@ -141,9 +141,8 @@ EC2 → NAT Gateway → Internet → OpenAI API
 
 ```bash
 cd terraform
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your OpenAI API key
 terraform init
 terraform plan
 terraform apply
+# You'll be prompted for openai_api_key (required)
 ```

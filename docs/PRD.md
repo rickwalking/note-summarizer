@@ -295,9 +295,8 @@ note-summarizer/
 │
 ├── Dockerfile                           # Production Dockerfile
 ├── docker-compose.yml                   # Local development setup
-├── requirements.txt                     # Production dependencies
-├── requirements-dev.txt                 # Development dependencies
-├── pyproject.toml                       # Project configuration
+├── pyproject.toml                       # Poetry configuration
+├── poetry.lock                          # Locked dependencies
 ├── .env.example                         # Environment template
 ├── .dockerignore                        # Docker ignore file
 ├── .gitignore                           # Git ignore file
@@ -824,13 +823,13 @@ flowchart TB
 
 ### 8.5 Cost Estimation (Monthly)
 
-| Service | Configuration | Hourly Rate | Estimated Monthly |
-|---------|---------------|-------------|-------------------|
-| EC2 (2x t3.small) | On-demand, 730 hrs | $0.0208/hr each | ~$30.36 |
-| ALB | Base + ~1 LCU | $0.0252 + $0.008/LCU-hr | ~$24.24 |
-| RDS (db.t3.micro) | Single Instance | ~$0.018/hr | ~$13.14 |
-| RDS Storage | 20GB gp2 | $0.115/GB-month | ~$2.30 |
-| **Total** | | | **~$70-75/month** |
+| Service | Configuration | Estimated Monthly |
+|---------|---------------|-------------------|
+| EC2 (2x t3.small) | On-demand | ~$30 |
+| ALB | Internet-facing | ~$24 |
+| RDS (db.t3.micro) | Single Instance, 20GB | ~$15 |
+| NAT Gateway | Single AZ | ~$35 |
+| **Total** | | **~$104/month** |
 
 *Note: Cost estimation created using [AWS Pricing Calculator](https://calculator.aws/). Actual costs may vary based on usage, data transfer, and AWS pricing changes.*
 
@@ -860,9 +859,7 @@ flowchart TB
 | Metric | Requirement | Notes |
 |--------|-------------|-------|
 | Uptime | 99.9% | ~8.7 hours downtime/year |
-| Recovery Time | < 5 minutes | Automatic failover |
-| Backup Frequency | Daily | RDS automated backups |
-| Retention Period | 7 days | Point-in-time recovery |
+| Recovery Time | < 5 minutes | Auto Scaling replacement |
 
 ### 9.3 Security
 

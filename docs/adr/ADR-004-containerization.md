@@ -275,14 +275,13 @@ docker stop note-summarizer
 ### EC2 Deployment
 
 ```bash
-# On EC2 instance (Amazon Linux 2)
+# On EC2 instance (Amazon Linux 2023)
 
 # Install Docker
-sudo yum update -y
-sudo amazon-linux-extras install docker -y
+sudo dnf update -y
+sudo dnf install -y docker
 sudo systemctl start docker
 sudo systemctl enable docker
-sudo usermod -a -G docker ec2-user
 
 # Pull and run image
 docker pull your-registry/note-summarizer:latest

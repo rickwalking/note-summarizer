@@ -55,16 +55,14 @@ git clone <repository-url>
 cd final_project
 ```
 
-2. Create and activate a virtual environment:
+2. Install Poetry (if not installed):
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+curl -sSL https://install.python-poetry.org | python3 -
 ```
 
 3. Install dependencies:
 ```bash
-pip install -r requirements.txt
-pip install -r requirements-dev.txt  # For development
+poetry install
 ```
 
 4. Create a `.env` file based on `.env.example`:
@@ -97,7 +95,12 @@ All configuration is managed through environment variables. See `.env.example` f
 
 Start the development server:
 ```bash
-uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+poetry run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Or with Docker:
+```bash
+docker-compose up -d
 ```
 
 The API will be available at `http://localhost:8000`.
@@ -114,25 +117,25 @@ Once the server is running, you can access:
 
 Run all tests:
 ```bash
-pytest
+poetry run pytest
 ```
 
 Run tests with coverage:
 ```bash
-pytest --cov=src --cov-report=html
+poetry run pytest --cov=src --cov-report=html
 ```
 
 ### Code Quality
 
 Format and lint code:
 ```bash
-ruff check src/ tests/
-ruff format src/ tests/
+poetry run ruff check src/ tests/
+poetry run ruff format src/ tests/
 ```
 
 Type checking:
 ```bash
-mypy src/
+poetry run mypy src/
 ```
 
 ## Architecture

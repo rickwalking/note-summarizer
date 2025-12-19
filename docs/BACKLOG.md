@@ -49,9 +49,8 @@ Initialize the Python project with proper structure following Clean Architecture
 
 **Acceptance Criteria**:
 - [ ] Project directory structure created as per PRD section 6.3
-- [ ] `pyproject.toml` configured with project metadata
-- [ ] `requirements.txt` with production dependencies
-- [ ] `requirements-dev.txt` with development dependencies
+- [ ] `pyproject.toml` configured with Poetry and project metadata
+- [ ] `poetry.lock` with locked dependencies
 - [ ] `.gitignore` configured for Python projects
 - [ ] `.env.example` with all environment variables
 - [ ] README.md with basic project information
@@ -802,10 +801,9 @@ Create RDS PostgreSQL instance for future use.
 - [ ] PostgreSQL engine
 - [ ] In private subnet
 - [ ] Security group allows port 5432 from App SG
-- [ ] Backup configured
 - [ ] Connection string documented
 
-**Note**: This is for future use. The application currently uses in-memory storage.
+**Note**: This is for future use. The application currently uses in-memory storage. Backups are not configured for simplicity.
 
 **Definition of Done**:
 - RDS instance running

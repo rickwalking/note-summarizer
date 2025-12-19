@@ -20,14 +20,17 @@ See `ARCHITECTURE.md` for detailed diagrams.
 ## Quick Start
 
 ```bash
-# 1. Configure variables
-cp terraform.tfvars.example terraform.tfvars
-# Edit terraform.tfvars with your OpenAI API key
-
-# 2. Initialize and deploy
+# 1. Initialize Terraform
+cd terraform
 terraform init
+
+# 2. Deploy (you'll be prompted for required variables)
 terraform plan
 terraform apply
+
+# Required variables:
+#   - openai_api_key: Your OpenAI API key
+#   - rds_master_password: (optional) Leave empty for auto-generation
 ```
 
 ## Variables
@@ -47,7 +50,6 @@ terraform/
 ├── variables.tf         # Input variables
 ├── outputs.tf           # Output values
 ├── versions.tf          # Provider versions
-├── terraform.tfvars.example
 └── modules/
     ├── vpc/             # VPC and networking
     ├── security_groups/ # Security groups
