@@ -142,7 +142,7 @@ Speech AI is migrating the Note Summarizer application from on-premises infrastr
    - Enable MFA for root and IAM users
 
 2. **Region Selection**
-   - Primary region: us-east-1 (N. Virginia)
+   - Unique region: us-east-1 (N. Virginia)
    - Most cost-effective region with best service availability
 
 3. **Services to Use**
